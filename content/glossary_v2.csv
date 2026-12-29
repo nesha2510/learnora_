@@ -1,0 +1,53 @@
+﻿tamil_term,english_term,meaning_ta,page,role,alias_of,note,verified
+லென்சின் திறன்,Power of a lens,ஒளி குவிக்கும் அல்லது விரிக்கும் அளவு,23,primary,,,claude_pass1_human_pending
+டையாப்டர்,Dioptre,லென்சு திறனின் அலகு,23,primary,,,claude_pass1_human_pending
+குவிலென்சு,Convex lens,மையத்தில் தடித்த ஒளி குவிக்கும் லென்சு,23,primary,,,claude_pass1_human_pending
+குழிலென்சு,Concave lens,மையத்தில் மெலிந்த ஒளி விரிக்கும் லென்சு,23,primary,,,claude_pass1_human_pending
+மனிதக்கண்,Human eye,பார்க்க உதவும் உணர் உறுப்பு,23,primary,,,claude_pass1_human_pending
+ஸ்கிளிரா,Sclera,கண்ணின் வெளிப்புற வலிமையான சவ்வு,23,primary,,,claude_pass1_human_pending
+கார்னியா,Cornea,கண்ணின் முன் ஒளிபுகும் படலம்,23,primary,,,claude_pass1_human_pending
+ஐரிஸ்,Iris,கண்ணின் நிறமுடைய பகுதி,23,primary,,,claude_pass1_human_pending
+கண் பாவை,Pupil,ஒளி நுழையும் ஐரிஸின் மையத்துளை,24,primary,,book also prints கண்பாவை (Fig 2.15 label); use the spaced heading form in text,claude_pass1_human_pending
+விழித்திரை,Retina,பிம்பம் விழும் பின்புறப் பகுதி,24,primary,,,claude_pass1_human_pending
+ரெட்டினா,Retina,விழித்திரையின் மற்றொரு பெயர்,24,alias,விழித்திரை,Fig 2.15 LABELS the retina ரெட்டினா; in diagram narration say ரெட்டினா then விழித்திரை,claude_pass1_human_pending
+விழிலென்சு,Eye lens,கண்ணிற்குள் இருக்கும் இயற்கை குவிலென்சு,24,primary,,,claude_pass1_human_pending
+சிலியரித் தசைகள்,Ciliary muscles,விழிலென்சைத் தாங்கும் தசைகள்,24,primary,,,claude_pass1_human_pending
+சிலியரி உடலம்,Ciliary body,சிலியரித் தசைகள் கொண்ட பகுதி,24,primary,,,claude_pass1_human_pending
+தொங்கு சவ்வு,Suspensory ligament,விழிலென்சைப் பிடித்திருக்கும் சவ்வு,24,primary,,,claude_pass1_human_pending
+கோராய்டு,Choroid,கண்ணின் நடுப்பகுதிப் படலம்,24,primary,,,claude_pass1_human_pending
+பார்வை வட்டு,Optic disc,பார்வை நரம்பு சேரும் புள்ளி,24,primary,,,claude_pass1_human_pending
+பார்வை நரம்பு,Optic nerve,பிம்பத்தை மூளைக்கு அனுப்பும் நரம்பு,24,primary,,,claude_pass1_human_pending
+மெய்ப்பிம்பம்,Real image,திரையில் பிடிக்கக்கூடிய தலைகீழ் பிம்பம்,24,primary,,,claude_pass1_human_pending
+விழி ஏற்பமைவுத் திறன்,Power of accommodation,விழிலென்சு தன்னை மாற்றிக்கொள்ளும் திறன்,24,primary,,,claude_pass1_human_pending
+பார்வை நீட்டிப்பு,Persistence of vision,பிம்பம் கண்களில் தங்கும் காலம்,24,primary,,,claude_pass1_human_pending
+தெளிவுறு காட்சியின் மீச்சிறுத் தொலைவு,Least distance of distinct vision,தெளிவாகப் பார்க்கும் மிகச்சிறிய தொலைவு,24,primary,,,claude_pass1_human_pending
+அண்மைப்புள்ளி,Near point,தெளிவாகத் தெரியும் அருகிலுள்ள புள்ளி,24,primary,,p25 also prints அண்மைப் புள்ளி,claude_pass1_human_pending
+சேய்மைப்புள்ளி,Far point,தெளிவாகத் தெரியும் தொலைவுப் புள்ளி,24,primary,,p25 also prints சேய்மைப் புள்ளி,claude_pass1_human_pending
+கிட்டப் பார்வை,Myopia (short-sightedness),தூரப் பொருள் தெளிவற்ற குறைபாடு,24,primary,,body text also prints கிட்டப்பார்வை; use the spaced heading form,claude_pass1_human_pending
+மையோபியா,Myopia,கிட்டப் பார்வையின் மற்றொரு பெயர்,24,alias,கிட்டப் பார்வை,book heading: கிட்டப் பார்வை (மையோபியா),claude_pass1_human_pending
+தூரப் பார்வை,Hypermetropia (long-sightedness),அருகிலுள்ள பொருள் தெளிவற்ற குறைபாடு,25,primary,,body text also prints தூரப்பார்வை; use the spaced heading form,claude_pass1_human_pending
+ஹைப்பர் மெட்ரோபியா,Hypermetropia,தூரப் பார்வையின் மற்றொரு பெயர்,25,alias,தூரப் பார்வை,"book heading: தூரப் பார்வை (ஹைப்பர் மெட்ரோபியா); body text has a print glitch, use heading form",claude_pass1_human_pending
+விழி ஏற்பமைவுத் திறன் குறைபாடு,Presbyopia,வயதால் ஏற்படும் பார்வைக் குறைபாடு,25,primary,,,claude_pass1_human_pending
+வயது முதிர்வு தூரப்பார்வை,Presbyopia,முதியோருக்கு வரும் அருகில் பார்வையின்மை,25,alias,விழி ஏற்பமைவுத் திறன் குறைபாடு,book heading: விழி ஏற்பமைவுத் திறன் குறைபாடு (Presbyopia); this is its other name,claude_pass1_human_pending
+இரு குவிய லென்சுகள்,Bifocal lenses,"குழி, குவிலென்சு இணைந்த கண்ணாடி",25,primary,,,claude_pass1_human_pending
+பார்வைச் சிதறல் குறைபாடு,Astigmatism,கோடுகளைத் தெளிவாகக் காணமுடியாத குறைபாடு,25,primary,,,claude_pass1_human_pending
+கண்புரை,Cataract,கண்ணின் லென்சு மங்குதல்,25,primary,,,claude_pass1_human_pending
+உருளை லென்சுகள்,Cylindrical lenses,பார்வைச் சிதறல் சரிசெய்யும் லென்சு,26,primary,,,claude_pass1_human_pending
+லென்சு,Lens,இரு பரப்புகளுக்கு இடையே ஒளிபுகும் ஊடகம்,19,primary,,,claude_pass1_human_pending
+இருபுறக் குவிலென்சு,Biconvex lens,இருபுறமும் வெளிப்புறமாக வளைந்த லென்சு,19,primary,,,claude_pass1_human_pending
+இருபுறக் குழிலென்சு,Biconcave lens,இருபுறமும் உள்நோக்கி வளைந்த லென்சு,19,primary,,,claude_pass1_human_pending
+தட்டக் குவிலென்சு,Plano-convex lens,"ஒரு பக்கம் தட்டை, மறுபக்கம் குவி",19,primary,,,claude_pass1_human_pending
+தட்டக் குழிலென்சு,Plano-concave lens,"ஒரு பக்கம் தட்டை, மறுபக்கம் குழி",19,primary,,,claude_pass1_human_pending
+ஒளியியல் மையம்,Optical centre,லென்சின் மையப்புள்ளி,20,primary,,,claude_pass1_human_pending
+முதன்மை அச்சு,Principal axis,லென்சின் மையம் வழி செல்லும் நேர்கோடு,20,primary,,,claude_pass1_human_pending
+முதன்மைக் குவியம்,Principal focus,இணைக்கதிர்கள் சந்திக்கும் புள்ளி,20,primary,,,claude_pass1_human_pending
+குவியத் தொலைவு,Focal length,ஒளியியல் மையத்திலிருந்து குவியம் வரை தூரம்,22,primary,,book also prints குவியத்தொலைவு,claude_pass1_human_pending
+குவிய தூரம்,Focal length,குவியத் தொலைவின் மற்றொரு பெயர்,24,alias,குவியத் தொலைவு,,claude_pass1_human_pending
+வளைவு மையம்,Centre of curvature,லென்சின் கோளப்பரப்பின் மையம்,21,primary,,,claude_pass1_human_pending
+மாயப்பிம்பம்,Virtual image,திரையில் பிடிக்க முடியாத பிம்பம்,21,primary,,,claude_pass1_human_pending
+ஈறிலாத் தொலைவு,Infinity,மிக மிகத் தொலைவு,21,primary,,,claude_pass1_human_pending
+கதிர் வரைபடம்,Ray diagram,ஒளிக்கதிர்களின் பாதையைக் காட்டும் படம்,22,primary,,,claude_pass1_human_pending
+லென்சு சமன்பாடு,Lens formula,"u, v, f இணைக்கும் சமன்பாடு",22,primary,,,claude_pass1_human_pending
+குறியீட்டு மரபு,Sign convention,தொலைவுகளுக்கு + அல்லது - குறியிடும் விதி,22,primary,,,claude_pass1_human_pending
+உருப்பெருக்கம்,Magnification,பிம்ப உயரம் ÷ பொருள் உயரம்,22,primary,,,claude_pass1_human_pending
+லென்சை உருவாக்குவோர் சமன்பாடு,Lens maker's formula,"லென்சின் வளைவு, ஒளிவிலகல் எண்ணுடன் f இணைப்பு",23,primary,,draft pack only,claude_pass1_human_pending

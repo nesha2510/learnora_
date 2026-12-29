@@ -1,0 +1,54 @@
+<!doctype html><html lang="ta"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>Learnora</title>
+<link rel="manifest" href="manifest.json"><meta name="theme-color" content="#0E1B2C">
+<style>
+:root{--bg:#0E1B2C;--fg:#F5F7FA;--acc:#FFD23F;--ok:#5BD6A0;--bad:#FF8A7A;--card:#1A2D45}
+@media(prefers-color-scheme:light){:root[data-hc="0"]{--bg:#fff;--fg:#10202F;--card:#EAF0F6;--acc:#0B4F9C}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:1.25rem/1.6 system-ui,"Noto Sans Tamil",sans-serif;min-height:100vh;display:flex;flex-direction:column}
+header{padding:1rem 1.25rem;font-weight:700;color:var(--acc);font-size:1.4rem}
+main{flex:1;padding:0 1.25rem}h1{font-size:1.5rem;margin:.5rem 0}
+#text{background:var(--card);border-radius:12px;padding:1rem;min-height:8rem;font-size:calc(1.25rem*var(--z,1))}
+.opts,.bar{display:grid;gap:.75rem;margin:1rem 0}.bar{grid-template-columns:1fr 1fr}
+button{font:inherit;font-weight:700;min-height:64px;border-radius:12px;border:3px solid var(--acc);background:transparent;color:var(--fg);padding:.5rem 1rem;cursor:pointer}
+button.primary{background:var(--acc);color:#0E1B2C}button:focus-visible{outline:4px solid var(--fg);outline-offset:3px}
+button.ok{border-color:var(--ok)}button.bad{border-color:var(--bad)}
+#status{color:var(--acc);min-height:1.5rem}
+</style></head><body>
+<header>Learnora</header>
+<main><h1 id="title" tabindex="-1">தொடங்கு</h1>
+<div id="text" role="region">பாடத்தைத் தொடங்க கீழே உள்ள பொத்தானை அழுத்து. Press Start to begin.</div>
+<p id="status" aria-live="polite"></p>
+<div class="opts" id="opts"></div>
+<div class="bar" id="bar"></div></main>
+<script src="engine.js"></script>
+<script>
+const $=id=>document.getElementById(id);let pack,eng,cur,q,hints=0,rate=0.9,zoom=1;
+const KEY="learnora.progress";
+function speak(t){speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang="ta-IN";u.rate=rate;speechSynthesis.speak(u)}
+function play(item,txt){ // prefers pre-generated audio file, falls back to device voice
+  if(item&&item.audio){const a=new Audio(item.audio);a.playbackRate=rate/0.9;a.play().catch(()=>speak(txt))}else speak(txt)}
+function show(title,text,buttons,opts){$("status").textContent="";$("title").textContent=title;$("text").textContent=text;
+  $("opts").replaceChildren(...(opts||[]));
+  $("bar").replaceChildren(...buttons.map(([l,f,c])=>{const b=document.createElement("button");b.textContent=l;if(c)b.className=c;b.onclick=f;return b}));
+  $("title").focus();play(null,title+". "+text)}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(eng.state))}catch(e){}
+  if(location.port==="8000")fetch("/api/sync",{method:"POST",body:JSON.stringify(eng.progress())}).catch(()=>{})} // anonymous, no names
+function lesson(){cur=eng.nextConcept();
+  if(!cur)return show("முடிந்தது","எல்லாப் பாடங்களும் முடிந்தன. வாழ்த்துகள்! All concepts mastered.",[["மீண்டும்",start,"primary"]]);
+  const t=cur.explain_ta.simple+" "+cur.analogy_ta+(cur.diagram&&cur.diagram.narration_ta?" படத்தின் விளக்கம்: "+cur.diagram.narration_ta:"");
+  show(cur.title_ta+" ("+cur.title_en+")",t,[["மீண்டும் கேள் Repeat",()=>play(cur,t)],["மெதுவாக Slower",()=>{rate=Math.max(.5,rate-.15);play(cur,t)}],["கேள்விக்குப் போ Question",ask,"primary"],["எழுத்து பெரிதாக Bigger text",()=>{zoom+=.25;document.documentElement.style.setProperty("--z",zoom)}]])}
+function ask(){q=eng.nextQuestion(cur);hints=0;
+  const opts=q.options.map(o=>{const b=document.createElement("button");b.textContent=o.text_ta;b.onclick=()=>pick(o.id);return b});
+  show(cur.title_ta,q.q_ta+" "+q.options.map((o,i)=>(i+1)+". "+o.text_ta).join(". "),
+   [["புரியவில்லை I don't understand",hint],["பாடம் Lesson",lesson]],opts)}
+function hint(){const h=q.hints_ta;if(hints<h.length){$("status").textContent="குறிப்பு "+(hints+1)+": "+h[hints];speak(h[hints]);hints++}else{$("status").textContent=cur.analogy_ta;speak(cur.analogy_ta)}}
+function pick(id){const r=eng.answer(cur,q,id,hints);save();
+  const t=r.correct?"சரி! "+q.explanation_ta:"இல்லை. "+(r.reteach||"")+" மீண்டும் முயற்சி செய்.";
+  show(r.correct?"சரி ✓":"மீண்டும் முயற்சி",t,[[r.correct?"அடுத்து Next":"மீண்டும் Try again",r.correct?advance:ask,"primary"]])}
+// same concept: go to the next question without replaying the lesson
+function advance(){const n=eng.nextConcept();if(n&&n.id===cur.id)ask();else lesson()}
+function start(){let s=null;try{s=JSON.parse(localStorage.getItem(KEY))}catch(e){}eng=Engine.create(pack,s);lesson()}
+fetch("../content/pack.json").then(r=>r.json()).then(p=>{pack=p;
+  show("Learnora","கேட்டுக்கொண்டே படி. Listen and learn, no internet needed.",[["தொடங்கு Start",start,"primary"]])});
+if("serviceWorker"in navigator)navigator.serviceWorker.register("sw.js");
+</script></body></html>
